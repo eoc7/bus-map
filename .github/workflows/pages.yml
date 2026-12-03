@@ -1,0 +1,51 @@
+name: Deploy map review to GitHub Pages
+
+on:
+  push:
+    branches:
+      - feature/limerick-city-bus-map
+    paths:
+      - website/**
+      - .github/workflows/pages.yml
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the review branch
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check the static map
+        run: |
+          test -s website/index.html
+          node --check website/app.js
+          python3 -m json.tool website/data/network.json > /dev/null
+
+      - name: Upload the website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: website
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the website
+        id: deployment
+        uses: actions/deploy-pages@v4

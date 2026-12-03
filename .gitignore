@@ -1,6 +1,5 @@
 /data/raw/
 /data/processed/
-/website/data/
 __pycache__/
 .venv/
 .ipynb_checkpoints/

@@ -11,7 +11,7 @@
 
 ## First visual milestone
 
-Build an interactive map of the validated city services with clickable stops and distinct routes. Use feed shapes where available and verify city-centre, suburban and outer-terminus coverage before adding the walking layer.
+Build an interactive map of the validated city services with clickable stops and distinct routes. Use feed shapes where available and verify city-centre, suburban and outer-terminus coverage before adding the walking layer. Deploy the review branch to a consistent GitHub Pages URL. Make it possible to review the map on a phone without running a local server. Check touch navigation, stop details, search and route selection at a narrow viewport.
 
 ## Follow-on priorities
 
