@@ -1,0 +1,6 @@
+{
+  "agency_name": "Bus Éireann",
+  "route_type": "3",
+  "city_routes": ["301", "302", "303", "304", "304A", "305", "305A", "306", "310", "313"],
+  "comparison_routes": ["323", "343"]
+}

@@ -1,0 +1,12 @@
+# Roadmap
+
+| Milestone | Outcome | Check |
+| --- | --- | --- |
+| 1. Transport data | Download and inspect national and Bus Éireann GTFS, document the scope and produce a repeatable extract | Reconcile route listings, check service dates, stop counts, shapes and references |
+| 2. Routes and stops map | Interactive static map with route lines and clickable stops | Compare lines, stops and outer termini with the operator map and timetables, especially Annacotty, Corbally and Ardnacrusha |
+| 3. Pedestrian network | Cached walk graph and audited stop connections | Review connectivity, paths, crossings and outliers around the Shannon and major roads |
+| 4. Accessibility | Network travel times and a prototype grid or surface | Check known walks, edge effects, gaps in coverage and barrier crossings |
+| 5. Accessibility website | Combine the validated layers with a legend, data dates and attribution | Check desktop and mobile usability and output size, then discuss publishing |
+| Later | Route selection, timetable frequency and destination accessibility, followed by population coverage and network planning | Agree definitions and evaluate each feature independently |
+
+Start with manual refreshes. Once the source checks and map build are stable, revisit scheduled refreshes and hosting.

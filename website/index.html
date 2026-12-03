@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Explore Limerick's city bus routes and stops using scheduled transport data from the National Transport Authority.">
+  <title>Limerick Bus Map</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/leaflet/leaflet.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true"><span class="bus-icon"></span></span>
+      <div>
+        <h1>Limerick Bus Map</h1>
+        <p>City routes &amp; stops</p>
+      </div>
+    </div>
+    <div class="snapshot" id="snapshot" hidden>
+      <span>Scheduled service</span>
+      <time id="service-date"></time>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="map-region" aria-label="City bus network map">
+      <div id="map" aria-label="Interactive map of Limerick"></div>
+      <div class="map-summary" aria-live="polite">
+        <strong id="map-title">Limerick city network</strong>
+        <span id="map-count">Loading routes and stops…</span>
+      </div>
+      <div class="map-controls">
+        <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in" disabled>+</button>
+        <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+        <button id="fit-map" type="button" aria-label="Fit map to visible routes and stops" title="Fit map" disabled><span class="fit-icon" aria-hidden="true"></span></button>
+      </div>
+      <div id="map-notice" class="map-notice" role="status" hidden></div>
+      <div class="legend" aria-label="Map legend">
+        <span><i class="legend-line" aria-hidden="true"></i>Route</span>
+        <span><i class="legend-stop" aria-hidden="true"></i>Bus stop</span>
+        <span><i class="legend-stop legend-dropoff" aria-hidden="true"></i>Drop-off only</span>
+      </div>
+    </div>
+
+    <section class="sidebar" aria-labelledby="explore-title">
+      <div class="sidebar-heading">
+        <h2 id="explore-title">Explore the network</h2>
+      </div>
+      <div class="view-switch" role="group" aria-label="Browse routes or stops">
+        <button id="routes-view" type="button" aria-pressed="true" disabled>Routes <span id="route-total"></span></button>
+        <button id="stops-view" type="button" aria-pressed="false" disabled>Stops <span id="stop-total"></span></button>
+      </div>
+      <div class="search-wrap" id="search-panel" hidden>
+        <label for="stop-search" class="visually-hidden">Search stops by name or ID</label>
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="stop-search" type="search" placeholder="Search stops by name or ID" autocomplete="off">
+      </div>
+      <div class="list-heading">
+        <span id="list-title">City routes</span>
+        <button id="clear-route" type="button" hidden>Clear route</button>
+      </div>
+      <p class="route-headsigns" id="route-headsigns" hidden></p>
+      <ul class="results" id="results" aria-label="City routes"></ul>
+      <p class="list-message" id="list-message" role="status">Loading route data…</p>
+      <footer class="source">
+        <a href="https://www.transportforireland.ie/transitData/PT_Data.html">National Transport Authority · GTFS Schedule</a>
+        <span>Filtered for Limerick · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+        <span id="feed-date" hidden></span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
