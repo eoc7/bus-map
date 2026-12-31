@@ -9,6 +9,13 @@
 - Provide zoom, pan, a readable legend and clickable stops with names and serving routes. Show data freshness and attribution. Support desktop and mobile.
 - Limit eligibility to regular local city bus services. Treat qualifying stops equally in the initial calculation, regardless of frequency.
 
+## Data pipeline
+
+- Support independent operation on a personal Ubuntu laptop using local files, Python and Make. Document setup, fresh downloads, cached rebuilds, validation and local website preview.
+- Keep source archives, regional OSM extracts, GTFS tables, graph and analysis intermediates outside Git. Keep reproducible source, configuration, documentation and compact website data in Git.
+- Use Irish Transverse Mercator (EPSG:2157), 50 m cell centres and a baseline walking speed of 4.8 km/h. Maintain configurable defaults for the walking model, grid, network padding, stop and origin connection limits, and GTFS service window.
+- Validate scope, link distances, connectivity and geographic checkpoints. Record input hashes, source dates, licence and attribution, processing parameters and known limitations with each build.
+
 ## First visual milestone
 
 Build an interactive map of the validated city services with clickable stops and distinct routes. Use feed shapes where available and verify city-centre, suburban and outer-terminus coverage before adding the walking layer. Deploy the review branch to a consistent GitHub Pages URL. Make it possible to review the map on a phone without running a local server. Check touch navigation, stop details, search and route selection at a narrow viewport.

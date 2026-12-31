@@ -6,6 +6,6 @@
 - Reuse local data caches when available. Assume a fresh checkout or Codex session has only tracked files. Routine website changes, checks and deployment must work with the committed map data.
 - Preserve route, trip, stop-time, stop, calendar and shape relationships as available. Keep directional stop IDs even when names or coordinates are shared.
 - Keep the data pipeline independent of the map UI. Prefer a reproducible local command and discuss substantial product or architecture choices with the user.
-- When changing extraction logic, run the documented command against a real cached feed when available. Check the report for scope, service dates and references. Describe any verification gaps.
+- When changing extraction logic, run the documented command against a real cached feed when available. Run `make validate` for a pedestrian or accessibility rebuild and review its geographic checks and stop audit. Check the report for scope, service dates and references. Describe any verification gaps.
 - Keep data refreshes separate from website changes. Refresh the committed export explicitly after reviewing changes in stops, routes and coverage.
 - Use the GitHub Pages review URL as the primary handoff. Keep the site self-contained apart from necessary services such as basemap tiles. Check mobile layout, touch navigation, search and stop details when changing the interface.
