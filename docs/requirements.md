@@ -6,7 +6,7 @@
 - Derive the analysis extent from qualifying service stops, including termini outside the city boundary. Cover reachable areas up to 30 minutes and show areas beyond that threshold within the display extent. Include extra routing coverage where needed near the edges.
 - Follow actual pedestrian routes, including paths, crossings and bridges. Account for the distance from each origin and stop to its connection with the pedestrian network. Preserve barriers and distinguish insufficient data or an unusable network connection from a known walk of more than 30 minutes.
 - Present bands of 0–5, 5–10, 10–15, 15–20, 20–25, 25–30 and over 30 minutes. Use clearly defined band boundaries and label times as estimates. A sufficiently detailed grid is acceptable.
-- Provide zoom, pan, a readable legend and clickable stops with names and serving routes. Show data freshness and attribution. Support desktop and mobile.
+- Provide zoom, pan, a readable legend and clickable stops with names and serving routes. Show data freshness and attribution. Keep the walking toggle and collapsible key outside the map, and retain street detail under the walking colours. Support desktop and mobile.
 - Limit eligibility to regular local city bus services. Treat qualifying stops equally in the initial calculation, regardless of frequency.
 
 ## Data pipeline

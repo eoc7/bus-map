@@ -100,7 +100,6 @@ function addWalkingAccess(map, snapshot) {
   function show(visible) {
     button.setAttribute("aria-pressed", visible);
     key.hidden = !visible;
-    byId("network-key").hidden = visible;
     byId("map").classList.toggle("show-walking", visible);
     if (visible) layer.addTo(map);
     else layer.remove();
@@ -147,7 +146,7 @@ function addWalkingAccess(map, snapshot) {
       });
       const mappedAt = grid.provenance.osm.osm_timestamp;
       byId("walking-date").textContent = mappedAt ? `Paths mapped ${formatter.format(new Date(mappedAt))}` : "OSM pedestrian data";
-      layer = L.imageOverlay(image, bounds, { pane: "walking" });
+      layer = L.imageOverlay(image, bounds, { pane: "walking", opacity: .52 });
       show(true);
       status.hidden = true;
     } catch (error) {
@@ -161,6 +160,42 @@ function addWalkingAccess(map, snapshot) {
   button.disabled = false;
   button.addEventListener("click", toggle);
   if (new URLSearchParams(location.search).get("walking") === "1") toggle();
+}
+
+function addMapDisplayControls(map) {
+  const region = byId("map-region");
+  const key = byId("map-key");
+  const keyButton = byId("key-toggle");
+  const expand = byId("expand-map");
+  const surrounding = document.querySelectorAll(".masthead, .sidebar");
+  let previousScroll = 0;
+
+  keyButton.addEventListener("click", () => {
+    key.hidden = !key.hidden;
+    keyButton.setAttribute("aria-expanded", !key.hidden);
+  });
+
+  function setExpanded(expanded) {
+    if (expanded) previousScroll = window.scrollY;
+    region.classList.toggle("map-expanded", expanded);
+    document.body.classList.toggle("map-is-expanded", expanded);
+    for (const section of surrounding) section.inert = expanded;
+    expand.textContent = expanded ? "Done" : "Expand";
+    expand.setAttribute("aria-label", expanded ? "Close expanded map" : "Expand map");
+    if (!expanded) window.scrollTo(0, previousScroll);
+  }
+
+  expand.disabled = false;
+  expand.addEventListener("click", () => setExpanded(!region.classList.contains("map-expanded")));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && region.classList.contains("map-expanded")) {
+      setExpanded(false);
+      expand.focus({ preventScroll: true });
+    }
+  });
+
+  const resize = new ResizeObserver(() => map.invalidateSize({ debounceMoveend: true }));
+  resize.observe(map.getContainer());
 }
 
 function initialise(network) {
@@ -220,8 +255,8 @@ function initialise(network) {
     if (!visibleBounds.isValid()) return;
     const narrow = map.getSize().x <= 720;
     map.fitBounds(visibleBounds, {
-      paddingTopLeft: narrow ? [22, 65] : [45, 80],
-      paddingBottomRight: narrow ? [22, 58] : [54, 60],
+      paddingTopLeft: narrow ? [18, 20] : [32, 30],
+      paddingBottomRight: narrow ? [24, 28] : [48, 36],
       maxZoom: 16,
       animate: false,
     });
@@ -390,6 +425,7 @@ function initialise(network) {
   renderMap();
   renderResults();
   updateZoom();
+  addMapDisplayControls(map);
   addWalkingAccess(map, network.snapshot);
 }
 
