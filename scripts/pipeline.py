@@ -15,7 +15,7 @@ from uuid import uuid4
 from zipfile import ZipFile
 from zoneinfo import ZoneInfo
 
-from scripts import accessibility, explore_gtfs, pedestrian
+from scripts import accessibility, explore_gtfs, pedestrian, walking_image
 
 
 FILENAMES = {"gtfs": "GTFS_Bus_Eireann.zip", "osm": "ireland-and-northern-ireland.osm.pbf"}
@@ -173,6 +173,8 @@ def build(raw, work, config, osmium, start, snapshot=None):
             "model": {key: config[key] for key in ("walking_speed_kmh", "stop_snap_m", "origin_snap_m",
                                                    "routing_buffer_m", "display_extra_m")},
         }
+        image = directory / "walking.png"
+        grid["web_overlay"] = walking_image.render(grid, image)
         grid_path = directory / "accessibility.json"
         write_json(grid_path, grid, compact=True)
         report.update(
@@ -187,7 +189,7 @@ def build(raw, work, config, osmium, start, snapshot=None):
             regional_osm_sha256=explore_gtfs.archive_hash(regional),
             web_outputs={
                 path.name: {"bytes": path.stat().st_size, "sha256": explore_gtfs.archive_hash(path)}
-                for path in (grid_path, network)
+                for path in (grid_path, network, image)
             },
         )
         write_json(directory / "quality.json", report)
@@ -236,7 +238,7 @@ def validate(directory):
     report = read_json(directory / "quality.json")
     grid = read_json(directory / "accessibility.json")
     validate_grid(grid, report)
-    for name in ("accessibility.json", "network.json"):
+    for name in ("accessibility.json", "network.json", "walking.png"):
         path = directory / name
         metadata = report["web_outputs"][name]
         if path.stat().st_size != metadata["bytes"] or explore_gtfs.archive_hash(path) != metadata["sha256"]:

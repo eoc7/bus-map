@@ -88,6 +88,81 @@ function indicateDate(snapshot) {
   byId("snapshot").hidden = false;
 }
 
+function addWalkingAccess(map, snapshot) {
+  const button = byId("walking-toggle");
+  const key = byId("walking-key");
+  const status = byId("walking-status");
+  const pane = map.createPane("walking");
+  pane.style.zIndex = "300";
+  pane.style.pointerEvents = "none";
+  let layer;
+
+  function show(visible) {
+    button.setAttribute("aria-pressed", visible);
+    key.hidden = !visible;
+    byId("network-key").hidden = visible;
+    byId("map").classList.toggle("show-walking", visible);
+    if (visible) layer.addTo(map);
+    else layer.remove();
+  }
+
+  async function toggle() {
+    if (layer) {
+      show(!map.hasLayer(layer));
+      return;
+    }
+    button.disabled = true;
+    status.textContent = "Loading walking estimates…";
+    status.hidden = false;
+    try {
+      const response = await fetch("data/accessibility.json");
+      if (!response.ok) throw new Error(`Walking data HTTP ${response.status}`);
+      const grid = await response.json();
+      const bounds = grid.web_overlay.bounds_latlon;
+      const colors = grid.web_overlay.colors_by_code;
+      const bands = grid.band_upper_minutes;
+      if (grid.provenance.gtfs.sha256 !== snapshot.archive.sha256 ||
+          grid.provenance.gtfs.service_window.start !== snapshot.service_window.start ||
+          grid.provenance.gtfs.service_window.end_inclusive !== snapshot.service_window.end_inclusive ||
+          colors.length !== bands.length + 2 || !L.latLngBounds(bounds).isValid()) {
+        throw new Error("Walking data and transit map are out of sync");
+      }
+      const image = new Image();
+      image.src = "data/walking.png";
+      await image.decode();
+      image.alt = "";
+      const labels = bands.map((upper, index) => `${bands[index - 1] ?? 0}–${upper} min`);
+      labels.push(`Over ${bands.at(-1)} min`, "No estimate");
+      const codes = [...bands.keys()].map((index) => index + 1).concat(bands.length + 1, 0);
+      byId("walking-bands").replaceChildren(...labels.map((label, index) => {
+        const row = element("li");
+        const swatch = element("i", "walking-swatch");
+        swatch.style.backgroundColor = colors[codes[index]];
+        swatch.style.opacity = codes[index] ? ".72" : ".45";
+        row.append(swatch, label);
+        return row;
+      }));
+      const formatter = new Intl.DateTimeFormat("en-IE", {
+        day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+      });
+      const mappedAt = grid.provenance.osm.osm_timestamp;
+      byId("walking-date").textContent = mappedAt ? `Paths mapped ${formatter.format(new Date(mappedAt))}` : "OSM pedestrian data";
+      layer = L.imageOverlay(image, bounds, { pane: "walking" });
+      show(true);
+      status.hidden = true;
+    } catch (error) {
+      console.error(error);
+      status.textContent = "Walking estimates unavailable. Tap to retry.";
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  button.disabled = false;
+  button.addEventListener("click", toggle);
+  if (new URLSearchParams(location.search).get("walking") === "1") toggle();
+}
+
 function initialise(network) {
   const routes = new Map(network.routes.map((route) => [route.id, route]));
   const lines = new Map(network.lines.features.map((line) => [line.properties.route_id, line]));
@@ -315,6 +390,7 @@ function initialise(network) {
   renderMap();
   renderResults();
   updateZoom();
+  addWalkingAccess(map, network.snapshot);
 }
 
 async function start() {

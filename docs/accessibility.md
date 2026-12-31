@@ -16,9 +16,11 @@ Conditional access, opening hours, slope, traffic and crossing delays, sidewalk 
 
 `accessibility.json` schema version 1 defines the grid in projected metres. Use `crs`, `southwest_m` (the outer southwest corner), `cell_size_m`, `width` and `height`. Row zero is the southernmost row. Column zero is the westernmost cell. Every row contains `[code, run_length]` pairs in west-to-east order. A cell centre sits half a cell in from its edges. Transform the projected coordinates to WGS84 for the map.
 
-Code 0 means unknown or unusable. Codes 1–6 default to [0,5], (5,10], (10,15], (15,20], (20,25] and (25,30] minutes. Code 7 means a known path over 30 minutes. For custom bands, read the inclusive upper limits from `band_upper_minutes` and use the next integer for a known path above the final limit. The `provenance` object records GTFS service dates and feed version, OSM timestamp and archive hashes, source and attribution links, the routing extent and walking parameters.
+Code 0 means unknown or unusable. Codes 1–6 default to [0,5], (5,10], (10,15], (15,20], (20,25] and (25,30] minutes. Code 7 means a known path over 30 minutes. For custom bands, read the inclusive upper limits from `band_upper_minutes` and use the next integer for a known path above the final limit. The matching indexed PNG is resampled by nearest cell in Web Mercator and drawn behind the routes and stops. A cell outside the projected extent is transparent. The `web_overlay` object gives the image bounds and legend colors. The `provenance` object records GTFS service dates and feed version, OSM timestamp and archive hashes, source and attribution links, the routing extent and walking parameters.
 
 ## Quality report
+
+The pipeline guide and routing source code provide the method for recreating the transformed pedestrian data from the OpenStreetMap snapshot under ODbL. [Pipeline guide](pipeline.md) · [Graph construction](../scripts/pedestrian.py)
 
 Each build writes `quality.json` with the GTFS and graph counts, coverage and reasons for unknown cells, connector distance percentiles, every eligible stop and its snap position or exclusion, geographic check results, and output sizes and hashes. The validation command also checks the row encoding, consistency with GTFS boarding eligibility, configured connection limits and minimum stop connection rate. Check the report for the longest connectors and connections outside the largest network component. The geographic checks are repeatable model checks at representative locations. Independent journey measurements and field checks remain due.
 
@@ -38,7 +40,7 @@ This run used Geofabrik OSM replication sequence 5010 from 30 December 2026 at 2
 | Known walk up to 30 minutes | 23,600 cells |
 | Known walk over 30 minutes | 16,564 cells |
 | Geographic checks passed | 11 / 11 |
-| Web grid size | 317 × 308 cells, 87,017 bytes |
+| Web grid size | 317 × 308 cells, about 88 KB of JSON and an 18 KB map image |
 
 Of the 57,472 cells without an estimate, 1,584 are mapped water, 54,786 have no usable connector, and 1,102 connect to the graph but have no path to a linked boarding stop. This rectangular study extent includes rural land beyond the city. The counts describe sampled cell centres across that whole extent.
 

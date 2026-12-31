@@ -30,6 +30,8 @@ jobs:
           test -s website/index.html
           node --check website/app.js
           python3 -m json.tool website/data/network.json > /dev/null
+          python3 -m json.tool website/data/accessibility.json > /dev/null
+          test -s website/data/walking.png
 
       - name: Upload the website
         uses: actions/upload-pages-artifact@v4

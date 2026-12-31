@@ -9,6 +9,7 @@ from shapely import LineString, Point, box
 from scripts.accessibility import band, encode_row, extents, projections, stop_points
 from scripts.pedestrian import Edge, WalkGraph, foot_access, read_graph
 from scripts.pipeline import read_json, validate_grid
+from scripts.walking_image import palette, render
 
 
 def edge(tail, head, start, end, **kwargs):
@@ -116,6 +117,23 @@ class GridTests(unittest.TestCase):
         grid["rows_south_to_north"][0][-1][1] = 2
         with self.assertRaisesRegex(ValueError, "incorrect width"):
             validate_grid(grid, report)
+
+    def test_projected_png_uses_the_same_rgb_palette_as_the_legend(self):
+        grid = {
+            "width": 2, "height": 2, "crs": "EPSG:3857", "southwest_m": [0, 0],
+            "cell_size_m": 50, "band_upper_minutes": [30],
+            "rows_south_to_north": [[[0, 1], [1, 1]], [[2, 1], [1, 1]]],
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "walking.png"
+            overlay = render(grid, path)
+            image = path.read_bytes()
+        colors = ["#767f7d", "#086c62", "#a74971"]
+        self.assertEqual(palette(1), colors)
+        self.assertEqual(overlay["colors_by_code"], colors)
+        offset = image.index(b"PLTE")
+        self.assertEqual(int.from_bytes(image[offset - 4:offset], "big"), 12)
+        self.assertEqual(image[offset + 4:offset + 16], bytes.fromhex("000000767f7d086c62a74971"))
 
     def test_only_active_boarding_ids_are_destinations(self):
         with tempfile.TemporaryDirectory() as temp:
