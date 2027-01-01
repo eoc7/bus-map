@@ -1,0 +1,39 @@
+{
+  "sources": {
+    "gtfs": "https://www.transportforireland.ie/transitData/Data/GTFS_Bus_Eireann.zip",
+    "osm": "https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf"
+  },
+  "routes_config": "config/limerick_routes.json",
+  "service_days": 14,
+  "walking_speed_kmh": 4.8,
+  "cell_size_m": 50,
+  "band_minutes": [5, 10, 15, 20, 25, 30],
+  "metric_crs": "EPSG:2157",
+  "display_extra_m": 500,
+  "routing_buffer_m": 2600,
+  "stop_extent_guard_wgs84": [-8.80, 52.56, -8.45, 52.78],
+  "stop_snap_m": 60,
+  "origin_snap_m": 85,
+  "stop_connection_min_fraction": 0.95,
+  "places": [
+    {"name": "City centre", "lonlat": [-8.6268, 52.6637], "max_minutes": 10},
+    {"name": "Castletroy (UL entrance)", "lonlat": [-8.5798, 52.6726], "max_minutes": 15},
+    {"name": "Annacotty village", "lonlat": [-8.5315, 52.6687], "max_minutes": 35},
+    {"name": "Raheen", "lonlat": [-8.6550, 52.6268], "max_minutes": 15},
+    {"name": "Dooradoyle", "lonlat": [-8.6535, 52.6375], "max_minutes": 15},
+    {"name": "Corbally riverside path", "lonlat": [-8.6125, 52.6828], "max_minutes": 15},
+    {"name": "Corbally river channel", "lonlat": [-8.6117, 52.6828], "expect_water": true},
+    {"name": "Shannon channel by King's Island", "lonlat": [-8.6277, 52.66965], "expect_water": true},
+    {"name": "Westbury", "lonlat": [-8.5995, 52.6824], "max_minutes": 10},
+    {"name": "Ardnacrusha", "lonlat": [-8.6065, 52.7070], "max_minutes": 20}
+  ],
+  "walk_checks": [
+    {
+      "name": "Shannon detour from King John's Castle to Clancy Strand",
+      "from": [-8.6250, 52.6695],
+      "to": [-8.6290, 52.6698],
+      "min_detour_ratio": 1.25,
+      "max_minutes": 20
+    }
+  ]
+}
